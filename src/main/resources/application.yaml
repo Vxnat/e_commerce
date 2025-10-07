@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: e-commerce
+  datasource:
+    url: "jdbc:mysql://localhost:3306/e_commerce_db"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: root
+    password: root
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+
+jwt:
+  signerKey: "c6587618f79748dfef00399992aa72ce8a10c196f972d14c056fa600cbc323ed"
+  valid-duration: 30 # in second
+  refreshable-duration: 36000 # in seconds
+
+momo:
+  partner-code: MOMO
+  access-key: F8BBA842ECF85
+  secret-key: K951B6PE1waDMi640xX08PD3vg6EkVlz
+  request-type: captureWallet
+  redirect-url: http://localhost:3000/orders
+  ipn-url: https://blindly-uncommon-skunk.ngrok-free.app/api/payments/callback
+  lang: vi
+  auto-capture: true
+  order-info: pay with MoMo
